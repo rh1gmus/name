@@ -17,4 +17,12 @@ export type WebviewMessage =
   | { type: 'save' }
   | { type: 'image'; id: number; name: string; data: Uint8Array }
   | { type: 'openLink'; href: string }
-  | { type: 'probeResult'; id: number; markdown: string; text: string; source: boolean };
+  | { type: 'probeResult'; id: number; markdown: string; text: string; source: boolean; colors: ProbeColors };
+
+/** Computed colours, so tests can check the page follows the VS Code theme. */
+export interface ProbeColors {
+  page: string;
+  editorBackground: string;
+  ink: string;
+  editorForeground: string;
+}

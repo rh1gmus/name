@@ -3,6 +3,8 @@ import * as vscode from 'vscode';
 import { minimalReplace } from './diff';
 import type { HostMessage, WebviewMessage } from './protocol';
 
+type ProbeResult = Extract<WebviewMessage, { type: 'probeResult' }>;
+
 export const VIEW_TYPE = 'nameMd.editor';
 const MAX_IMAGE_BYTES = 20 * 1024 * 1024;
 
@@ -34,7 +36,7 @@ export function deactivate() {}
 export interface EditorSession {
   readonly document: vscode.TextDocument;
   readonly ready: Promise<void>;
-  probe(typeText?: string): Promise<{ markdown: string; text: string; source: boolean }>;
+  probe(typeText?: string): Promise<ProbeResult>;
 }
 
 /**
@@ -69,7 +71,7 @@ export class NameEditorProvider implements vscode.CustomTextEditorProvider {
     let markReady!: () => void;
     const ready = new Promise<void>((resolve) => (markReady = resolve));
     let probeId = 0;
-    const probes = new Map<number, (r: { markdown: string; text: string; source: boolean }) => void>();
+    const probes = new Map<number, (r: ProbeResult) => void>();
 
     const applyEdit = async (text: string) => {
       known = text;
@@ -117,7 +119,7 @@ export class NameEditorProvider implements vscode.CustomTextEditorProvider {
           await openLink(message.href, docDir);
           break;
         case 'probeResult':
-          probes.get(message.id)?.({ markdown: message.markdown, text: message.text, source: message.source });
+          probes.get(message.id)?.(message);
           probes.delete(message.id);
           break;
       }
@@ -176,7 +178,7 @@ export class NameEditorProvider implements vscode.CustomTextEditorProvider {
       `script-src 'nonce-${nonce}'`,
     ].join('; ');
     return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="in-vscode">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="${csp}">
@@ -184,7 +186,7 @@ export class NameEditorProvider implements vscode.CustomTextEditorProvider {
 ${base}
 <link rel="stylesheet" href="${escapeAttr(asset('webview.css'))}">
 </head>
-<body class="in-vscode">
+<body>
 <div id="app"></div>
 <script type="module" nonce="${nonce}" src="${escapeAttr(asset('webview.js'))}"></script>
 </body>

@@ -25,6 +25,12 @@ async function waitFor<T>(what: string, fn: () => T | Promise<T>, timeout = 10_0
   }
 }
 
+/** Rough brightness (0–255) of an "rgb(r, g, b)" colour. */
+function brightness(rgb: string): number {
+  const [r, g, b] = (rgb.match(/\d+/g) ?? []).map(Number);
+  return (r * 299 + g * 587 + b * 114) / 1000;
+}
+
 /** Record the edits VS Code applies to a document while `fn` runs. */
 async function recordChanges(document: vscode.TextDocument, fn: () => Promise<void>) {
   const changes: vscode.TextDocumentContentChangeEvent[] = [];
@@ -57,6 +63,29 @@ async function open(name: string): Promise<EditorSession> {
 }
 
 const tests: [string, () => Promise<void>][] = [
+  [
+    'the page follows the VS Code colour theme, and changes with it',
+    async () => {
+      const s = await open('simple.md');
+      const first = (await s.probe()).colors;
+      assert.equal(first.page, first.editorBackground, 'page uses the editor background');
+      assert.equal(first.ink, first.editorForeground, 'text uses the editor foreground');
+      const workbench = vscode.workspace.getConfiguration('workbench');
+      const light = brightness(first.page) > 128;
+      await workbench.update('colorTheme', light ? 'Default Dark Modern' : 'Default Light Modern', vscode.ConfigurationTarget.Global);
+      try {
+        const next = await waitFor('the page colour to change', async () => {
+          const c = (await s.probe()).colors;
+          return c.page !== first.page ? c : null;
+        });
+        assert.equal(next.page, next.editorBackground);
+        assert.equal(next.ink, next.editorForeground);
+        assert.notEqual(brightness(next.page) > 128, light, 'switched between light and dark');
+      } finally {
+        await workbench.update('colorTheme', undefined, vscode.ConfigurationTarget.Global);
+      }
+    },
+  ],
   [
     'opening a file does not change it',
     async () => {

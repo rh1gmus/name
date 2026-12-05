@@ -305,9 +305,26 @@ window.addEventListener('message', (event: MessageEvent<HostMessage>) => {
         view.dispatch(view.state.tr.insertText(message.typeText, 1));
       }
       flush();
-      post({ type: 'probeResult', id: message.id, markdown: doc.handle?.markdown() ?? '', text: doc.text, source: doc.source });
+      post({ type: 'probeResult', id: message.id, markdown: doc.handle?.markdown() ?? '', text: doc.text, source: doc.source, colors: probeColors() });
       break;
   }
 });
+
+function probeColors() {
+  const resolve = (variable: string) => {
+    const probe = el('div', {});
+    probe.style.color = `var(${variable})`;
+    document.body.append(probe);
+    const color = getComputedStyle(probe).color;
+    probe.remove();
+    return color;
+  };
+  return {
+    page: getComputedStyle($('page')).backgroundColor,
+    editorBackground: resolve('--vscode-editor-background'),
+    ink: getComputedStyle($('editor')).color,
+    editorForeground: resolve('--vscode-editor-foreground'),
+  };
+}
 
 post({ type: 'ready' });
