@@ -12,6 +12,8 @@ export const FIXTURES: Record<string, string> = {
   'simple.md': '# Notes\n\nSome *text* here.\n\n- one\n- two\n',
   'crlf.md': '# Windows\r\n\r\nLine endings stay CRLF.\r\n',
   'edited.md': '# Shared\n\nFirst paragraph.\n',
+  // The serializer would pad this table, so writing it back unasked would show.
+  'table.md': '# Plan\n\n| Step | Who |\n| --- | --- |\n| Beta | Docs team |\n',
 };
 
 async function main() {

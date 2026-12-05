@@ -100,6 +100,21 @@ const tests: [string, () => Promise<void>][] = [
     },
   ],
   [
+    'focus changes and switching tabs do not rewrite an untouched file',
+    async () => {
+      const s = await open('table.md');
+      // A probe flushes pending edits, as blur and tab switches do.
+      await s.probe();
+      await vscode.commands.executeCommand('workbench.action.files.newUntitledFile');
+      await sleep(500);
+      await vscode.commands.executeCommand('workbench.action.previousEditor');
+      await s.probe();
+      await sleep(800);
+      assert.equal(s.document.isDirty, false);
+      assert.equal(s.document.getText(), disk('table.md'));
+    },
+  ],
+  [
     'typing in NAME changes only that part of the document, and Ctrl+S saves it',
     async () => {
       const s = await open('simple.md');

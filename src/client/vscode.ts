@@ -47,6 +47,9 @@ const doc = {
   source: false,
   /** True while applying a change from VS Code, so it is not sent back. */
   applying: false,
+  /** Set by typing here. Only then is the document written back: serializing
+   * an untouched document could reformat it (e.g. pad a table) and dirty the file. */
+  edited: false,
   timer: undefined as number | undefined,
 };
 
@@ -77,6 +80,7 @@ function currentText(): string {
 }
 
 function scheduleEdit() {
+  doc.edited = true;
   window.clearTimeout(doc.timer);
   doc.timer = window.setTimeout(flush, EDIT_DELAY_MS);
   updateWordCountSoon();
@@ -86,6 +90,8 @@ function scheduleEdit() {
 function flush() {
   window.clearTimeout(doc.timer);
   doc.timer = undefined;
+  if (!doc.edited) return;
+  doc.edited = false;
   const text = currentText();
   if (text === doc.text) return;
   doc.text = text;
@@ -105,9 +111,11 @@ source.addEventListener('input', scheduleEdit);
 
 /** Show text that changed outside this editor, touching only the blocks that differ. */
 function applyRemote(text: string) {
+  if (text === doc.text) return;
+  // The change from VS Code wins over a pending edit here.
   window.clearTimeout(doc.timer);
   doc.timer = undefined;
-  if (text === doc.text) return;
+  doc.edited = false;
   doc.text = text;
   doc.eol = text.includes('\r\n') ? '\r\n' : text.includes('\n') ? '\n' : doc.eol;
   if (doc.source) {
