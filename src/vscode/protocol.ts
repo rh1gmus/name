@@ -25,4 +25,8 @@ export interface ProbeColors {
   editorBackground: string;
   ink: string;
   editorForeground: string;
+  docFont: string;
+  editorFont: string;
+  docFontSize: string;
+  editorFontSize: string;
 }

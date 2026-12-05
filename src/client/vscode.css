@@ -5,6 +5,8 @@
 .in-vscode {
   --font-ui: var(--vscode-font-family);
   --font-mono: var(--vscode-editor-font-family);
+  /* The document is written in the editor font (editor.fontFamily), like the text editor. */
+  --font-doc: var(--vscode-editor-font-family);
 
   --ink: var(--vscode-editor-foreground);
   --muted: var(--vscode-descriptionForeground);
@@ -117,8 +119,20 @@
 .in-vscode .rm-page {
   box-shadow: 0 0 0 1px var(--line), 0 2px 8px var(--shadow);
 }
+.in-vscode .rm-doc {
+  font-size: var(--vscode-editor-font-size, 14px);
+}
 .in-vscode .rm-doc code {
   color: var(--vscode-textPreformat-foreground);
+  /* Already in the editor font, so no smaller than the text around it. */
+  font-size: 1em;
+}
+/* Style buttons are part of the ribbon: the wider editor font would not fit. */
+.in-vscode .rm-gallery-item {
+  font-family: var(--font-ui);
+  width: auto;
+  min-width: 78px;
+  padding: 0 8px;
 }
 .in-vscode .rm-doc blockquote {
   background: none;

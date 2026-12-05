@@ -319,11 +319,26 @@ function probeColors() {
     probe.remove();
     return color;
   };
+  const resolveFont = (variable: string) => {
+    const probe = el('div', {});
+    probe.style.fontFamily = `var(${variable})`;
+    probe.style.fontSize = 'var(--vscode-editor-font-size)';
+    document.body.append(probe);
+    const { fontFamily, fontSize } = getComputedStyle(probe);
+    probe.remove();
+    return { fontFamily, fontSize };
+  };
+  const docStyle = getComputedStyle(document.querySelector('.rm-doc') ?? $('editor'));
+  const editorFont = resolveFont('--vscode-editor-font-family');
   return {
     page: getComputedStyle($('page')).backgroundColor,
     editorBackground: resolve('--vscode-editor-background'),
     ink: getComputedStyle($('editor')).color,
     editorForeground: resolve('--vscode-editor-foreground'),
+    docFont: docStyle.fontFamily,
+    editorFont: editorFont.fontFamily,
+    docFontSize: docStyle.fontSize,
+    editorFontSize: editorFont.fontSize,
   };
 }
 

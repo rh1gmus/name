@@ -70,6 +70,8 @@ const tests: [string, () => Promise<void>][] = [
       const first = (await s.probe()).colors;
       assert.equal(first.page, first.editorBackground, 'page uses the editor background');
       assert.equal(first.ink, first.editorForeground, 'text uses the editor foreground');
+      assert.equal(first.docFont, first.editorFont, 'document uses the editor font');
+      assert.equal(first.docFontSize, first.editorFontSize, 'document uses the editor font size');
       const workbench = vscode.workspace.getConfiguration('workbench');
       const light = brightness(first.page) > 128;
       await workbench.update('colorTheme', light ? 'Default Dark Modern' : 'Default Light Modern', vscode.ConfigurationTarget.Global);

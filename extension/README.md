@@ -12,7 +12,8 @@ The page icon at the top right of a NAME tab opens the raw Markdown beside it. B
 
 ## How it behaves
 
-- **Colours and fonts** follow your VS Code theme, light, dark or high contrast, and change when you switch themes.
+- **Colours** follow your VS Code theme, light, dark or high contrast, and change when you switch themes.
+- **The document is in your editor font** (`editor.fontFamily` and `editor.fontSize`), like the text editor.
 - **Saving** works as for any file: Ctrl+S, or VS Code's Auto Save setting. The tab shows a dot while there are unsaved changes.
 - **Git** goes through VS Code's Source Control view.
 - **Pictures** you paste, drop or insert are copied into an `assets` folder beside the document and linked with a relative path.
