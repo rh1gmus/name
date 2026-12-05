@@ -30,6 +30,20 @@ Options: `--port 4317`, `--no-open`, `--token <fixed-token>`. Run `node bin/name
 
 To install the `name-md` command globally from this folder: `npm install -g .`
 
+## Use it in VS Code
+
+The same editor is also a VS Code extension: Markdown files open in an editor tab, with no server needed. VS Code handles saving, unsaved-change markers, and Git through its own Source Control view.
+
+```bash
+npm install
+npm run package:vscode
+code --install-extension dist/name-md.vsix
+```
+
+Then right-click a `.md` file and choose **Open in NAME Editor**, or press the book icon at the top right of a Markdown tab. To always open Markdown in NAME, right-click a `.md` file, choose **Open With…**, then **Configure default editor for '\*.md'…**.
+
+To work on the extension, open this folder in VS Code and press F5. A second VS Code window starts with the extension loaded from `extension/`.
+
 ## Develop
 
 ```bash
@@ -39,12 +53,15 @@ npm run dev
 
 This runs the server against `./sample` and the Vite dev server. Open <http://localhost:5173/auth?token=dev>.
 
-| Command | What it does |
-| --- | --- |
-| `npm test` | Unit tests: Markdown round-trip corpus, style detection, server API and security |
-| `npm run test:e2e` | Browser tests with Playwright (run `npm run build` first) |
-| `npm run typecheck` | TypeScript checks for the browser app and server |
-| `npm run build` | Builds the browser app to `dist/client` and the server to `dist/server` |
+| Command                  | What it does                                                                                                                                                      |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm test`               | Unit tests: Markdown round-trip corpus, style detection, server API and security                                                                                  |
+| `npm run test:e2e`       | Browser tests with Playwright (run `npm run build` first)                                                                                                         |
+| `npm run typecheck`      | TypeScript checks for the browser app, server and VS Code extension                                                                                               |
+| `npm run build`          | Builds the browser app to `dist/client` and the server to `dist/server`                                                                                           |
+| `npm run build:vscode`   | Builds the VS Code extension into `extension/dist`                                                                                                                |
+| `npm run test:vscode`    | Opens VS Code with the extension and tests it end to end. Downloads a copy of VS Code into `.vscode-test/` unless `VSCODE_PATH` points at an installed `Code.exe` |
+| `npm run package:vscode` | Builds `dist/name-md.vsix` for `code --install-extension`                                                                                                         |
 
 Add a Markdown file to `test/corpus/` to make it part of the round-trip guarantee. Files named `*-messy.md` may be normalised once but must then stay stable.
 
@@ -56,6 +73,7 @@ Ribbon + Milkdown editor  <-->  file API, image upload, Git, watcher  <-->  .md 
 ```
 
 - The editor is [Milkdown](https://milkdown.dev) (ProseMirror plus remark), using CommonMark and GitHub Flavored Markdown.
+- In VS Code ([src/vscode](src/vscode)), a custom text editor shows the same editor in a webview ([src/client/vscode.ts](src/client/vscode.ts)). The webview sends the new Markdown after each pause in typing, and the extension applies only the changed part to VS Code's document, so undo, the text editor and Source Control see ordinary edits. Changes made elsewhere flow back the same way.
 - The server listens on 127.0.0.1 only, accepts requests only for `localhost`/`127.0.0.1`, requires the token (swapped for a `SameSite=Strict` cookie), and refuses any path outside the folder, including through symlinks, and anything inside `.git`.
 
 ## Roadmap

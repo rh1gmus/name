@@ -18,9 +18,12 @@
     "dev": "concurrently -k -n server,client \"tsx watch src/server/cli.ts --no-open --port 4317 --token dev ./sample\" \"vite\"",
     "build": "vite build && tsc -p tsconfig.server.json",
     "start": "node bin/name-md.js",
-    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.extension.json",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "build:vscode": "vite build -c vite.webview.config.ts && vite build -c vite.extension.config.ts",
+    "test:vscode": "npm run build:vscode && node extension/dist/test/run.js",
+    "package:vscode": "npm run build:vscode && node -e \"require('fs').copyFileSync('LICENSE','extension/LICENSE')\" && cd extension && vsce package --no-dependencies --out ../dist/name-md.vsix"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",
@@ -34,6 +37,9 @@
   "devDependencies": {
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
+    "@types/vscode": "~1.100.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
     "concurrently": "^10.1.0",
     "jsdom": "^31.0.1",
     "tsx": "^4.23.15",

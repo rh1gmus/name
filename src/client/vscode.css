@@ -1,0 +1,29 @@
+/* Inside a VS Code editor tab: the tab shows the file name, and VS Code has
+   its own Explorer and Source Control, so there is no title bar or files pane. */
+body.in-vscode {
+  padding: 0;
+  font-size: 13px;
+}
+body.in-vscode #app {
+  grid-template-rows: auto auto 1fr auto;
+}
+body.in-vscode .rm-main {
+  grid-template-columns: 1fr;
+}
+
+/* VS Code gives every webview theme colours for code, quotes and pictures.
+   The page stays white like a printed page, so keep the editor's own colours. */
+body.in-vscode .rm-doc code {
+  color: inherit;
+}
+body.in-vscode .rm-doc blockquote {
+  background: none;
+}
+body.in-vscode .rm-doc img {
+  max-height: none;
+}
+
+#save-state[data-state='dirty'] {
+  color: var(--ink);
+  font-weight: 600;
+}

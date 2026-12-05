@@ -76,9 +76,12 @@ export interface RibbonHost {
   editor(): EditorHandle | null;
   isSourceMode(): boolean;
   toggleSource(): void;
-  toggleSidebar(): void;
+  /** Leave out where there is no files pane (in VS Code); the button is then hidden. */
+  toggleSidebar?(): void;
   toggleWidth(): void;
   saveNow(): void;
+  /** Tooltip for the Save button, when saving works differently from the standalone app. */
+  saveTitle?: string;
   pickImage(): Promise<string | null>;
 }
 
@@ -303,7 +306,7 @@ export class Ribbon {
     this.group(
       p,
       'Edit',
-      this.btn({ id: 'save', label: 'Save', icon: Save, title: 'Save now (Ctrl+S). Changes also save automatically.', run: () => this.host.saveNow(), big: true }),
+      this.btn({ id: 'save', label: 'Save', icon: Save, title: this.host.saveTitle ?? 'Save now (Ctrl+S). Changes also save automatically.', run: () => this.host.saveNow(), big: true }),
       el(
         'div',
         { className: 'rm-col' },
@@ -520,11 +523,12 @@ export class Ribbon {
   }
 
   private buildView(p: HTMLElement) {
+    const toggleSidebar = this.host.toggleSidebar?.bind(this.host);
     this.group(
       p,
       'Views',
       this.btn({ id: 'source', label: 'Markdown', icon: FileCode, title: 'Show and edit the raw Markdown (Ctrl+/)', run: () => this.host.toggleSource(), big: true }),
-      this.btn({ id: 'sidebar', label: 'Files pane', icon: PanelLeft, title: 'Show or hide the files and Git pane', run: () => this.host.toggleSidebar(), big: true }),
+      ...(toggleSidebar ? [this.btn({ id: 'sidebar', label: 'Files pane', icon: PanelLeft, title: 'Show or hide the files and Git pane', run: toggleSidebar, big: true })] : []),
       this.btn({ id: 'width', label: 'Page width', icon: Maximize2, title: 'Switch between page width and full width', run: () => this.host.toggleWidth(), big: true }),
     );
     p.append(el('div', { className: 'rm-note' }, el('span', {}, 'Tip: '), 'what you see is exactly what the .md file holds. Use ', createElement(Eye, { width: 12, height: 12 }), ' Markdown view to check.'));
