@@ -1,0 +1,3 @@
+# Keep LF everywhere so the round-trip tests compare the same bytes on Windows.
+* text=auto eol=lf
+*.png binary

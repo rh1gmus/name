@@ -1,0 +1,44 @@
+{
+  "name": "name-md",
+  "version": "0.1.0",
+  "description": "NAME (Not Another Markdown Editor): a Word-style WYSIWYG editor that saves plain Markdown. Milkdown in the browser, a small local server for files, images and Git.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "name-md": "bin/name-md.js"
+  },
+  "files": [
+    "bin",
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,client \"tsx watch src/server/cli.ts --no-open --port 4317 --token dev ./sample\" \"vite\"",
+    "build": "vite build && tsc -p tsconfig.server.json",
+    "start": "node bin/name-md.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@milkdown/kit": "^7.23.1",
+    "chokidar": "^6.0.0",
+    "hono": "^4.13.23",
+    "lucide": "^1.88.0",
+    "open": "^11.0.4",
+    "simple-git": "^4.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "concurrently": "^10.1.0",
+    "jsdom": "^31.0.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

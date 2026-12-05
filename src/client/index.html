@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NAME</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232b579a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='14' font-weight='bold' fill='white' text-anchor='middle'%3EMD%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="rm-titlebar">
+        <div class="rm-brand">NAME</div>
+        <div class="rm-doc-title" id="doc-title">No document open</div>
+        <div class="rm-save-state" id="save-state" aria-live="polite"></div>
+      </header>
+      <div id="ribbon-slot"></div>
+      <div class="rm-banner" id="banner" hidden></div>
+      <main class="rm-main">
+        <aside class="rm-sidebar" id="sidebar" aria-label="Files and Git">
+          <div class="rm-side-tabs">
+            <button type="button" class="rm-side-tab active" data-pane="files">Files</button>
+            <button type="button" class="rm-side-tab" data-pane="git">Changes <span id="git-count"></span></button>
+          </div>
+          <section class="rm-pane" id="pane-files">
+            <div class="rm-pane-tools">
+              <input type="search" id="search" placeholder="Search notes" aria-label="Search notes" />
+              <button type="button" class="rm-icon-btn" id="new-file" title="New document">+ Doc</button>
+              <button type="button" class="rm-icon-btn" id="new-folder" title="New folder">+ Folder</button>
+            </div>
+            <div id="tree" class="rm-tree" role="tree"></div>
+          </section>
+          <section class="rm-pane" id="pane-git" hidden></section>
+        </aside>
+        <section class="rm-canvas" id="canvas">
+          <div class="rm-page" id="page">
+            <div id="editor"></div>
+            <textarea id="source" class="rm-source" spellcheck="false" aria-label="Markdown source" hidden></textarea>
+            <div class="rm-empty" id="empty">
+              <h1>Open or create a document</h1>
+              <p>Pick a file on the left, or press <strong>+ Doc</strong> to start a new one.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="rm-status">
+        <span id="status-path"></span>
+        <span id="status-words"></span>
+      </footer>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
