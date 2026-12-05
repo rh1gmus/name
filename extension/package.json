@@ -1,0 +1,83 @@
+{
+  "name": "name-md",
+  "displayName": "NAME: Word-style Markdown editor",
+  "description": "Edit Markdown files in a Word-style WYSIWYG editor with a ribbon. Saves plain Markdown.",
+  "version": "0.1.0",
+  "publisher": "rh1gmus",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rh1gmus/name.git"
+  },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "markdown",
+    "wysiwyg",
+    "editor",
+    "word"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "nameMd.editor",
+        "displayName": "NAME (Word-style)",
+        "selector": [
+          {
+            "filenamePattern": "*.md"
+          },
+          {
+            "filenamePattern": "*.markdown"
+          }
+        ],
+        "priority": "option"
+      }
+    ],
+    "commands": [
+      {
+        "command": "nameMd.open",
+        "title": "Open in NAME Editor",
+        "category": "NAME",
+        "icon": "$(book)"
+      },
+      {
+        "command": "nameMd.openText",
+        "title": "Open Markdown Text Beside",
+        "category": "NAME",
+        "icon": "$(go-to-file)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "nameMd.open",
+          "when": "editorLangId == markdown && !activeCustomEditorId",
+          "group": "navigation"
+        },
+        {
+          "command": "nameMd.openText",
+          "when": "activeCustomEditorId == nameMd.editor",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "nameMd.open",
+          "when": "resourceExtname == .md || resourceExtname == .markdown",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "nameMd.openText",
+          "when": "activeCustomEditorId == nameMd.editor"
+        }
+      ]
+    }
+  }
+}

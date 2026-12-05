@@ -9,6 +9,40 @@
   --page: #ffffff;
   --danger: #b42318;
   --ok: #1a7f37;
+  /* Every other colour, named by role so a host (VS Code) can re-point them. */
+  --on-accent: #fff;
+  --tabbar-bg: var(--accent);
+  --tabbar-ink: #fff;
+  --tab-hover: rgb(255 255 255 / 0.15);
+  --tab-active-bg: var(--chrome);
+  --tab-active-ink: var(--accent);
+  --contextual-bg: #f6c344;
+  --contextual-ink: #3a2a00;
+  --hover: #e1e5ea;
+  --hover-line: #c9cfd6;
+  --on-line: #b4c5e6;
+  --on-ink: var(--accent);
+  --field: #fff;
+  --line-strong: #c4c9d0;
+  --primary-bg: var(--accent);
+  --primary-ink: #fff;
+  --heading: var(--accent);
+  --heading-dark: #1f3864;
+  --link: #0b5cad;
+  --code-bg: #f0f2f4;
+  --pre-bg: #f6f8fa;
+  --quote-bar: #b4c5e6;
+  --quote-ink: #444c56;
+  --rule: #b9bfc7;
+  --checkbox-line: #8a929c;
+  --th-bg: #eef2f8;
+  --cell-selected: rgb(47 90 168 / 0.15);
+  --banner-bg: #fff4ce;
+  --banner-line: #e8d48b;
+  --toast-bg: #24292f;
+  --toast-ink: #fff;
+  --shadow: rgb(0 0 0 / 0.15);
+  --shadow-strong: rgb(0 0 0 / 0.2);
   --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-doc: 'Calibri', 'Carlito', 'Segoe UI', system-ui, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
@@ -41,7 +75,7 @@ body {
   gap: 16px;
   padding: 6px 14px;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font-size: 13px;
 }
 .rm-brand {
@@ -74,12 +108,12 @@ body {
   display: flex;
   gap: 2px;
   padding: 0 10px;
-  background: var(--accent);
+  background: var(--tabbar-bg);
 }
 .rm-tab {
   border: 0;
   background: transparent;
-  color: #fff;
+  color: var(--tabbar-ink);
   font: inherit;
   font-size: 13px;
   padding: 6px 14px;
@@ -87,16 +121,16 @@ body {
   cursor: pointer;
 }
 .rm-tab:hover {
-  background: rgb(255 255 255 / 0.15);
+  background: var(--tab-hover);
 }
 .rm-tab.active {
-  background: var(--chrome);
-  color: var(--accent);
+  background: var(--tab-active-bg);
+  color: var(--tab-active-ink);
   font-weight: 600;
 }
 .rm-tab.contextual:not(.active) {
-  background: #f6c344;
-  color: #3a2a00;
+  background: var(--contextual-bg);
+  color: var(--contextual-ink);
 }
 .rm-tab-panels {
   min-height: 92px;
@@ -164,13 +198,13 @@ body {
   padding: 4px 6px;
 }
 .rm-btn-ribbon:hover:not(:disabled) {
-  background: #e1e5ea;
-  border-color: #c9cfd6;
+  background: var(--hover);
+  border-color: var(--hover-line);
 }
 .rm-btn-ribbon.on {
   background: var(--accent-soft);
-  border-color: #b4c5e6;
-  color: var(--accent);
+  border-color: var(--on-line);
+  color: var(--on-ink);
 }
 .rm-btn-ribbon:disabled,
 .rm-btn-ribbon.unsupported {
@@ -192,7 +226,7 @@ body {
   height: 34px;
   border: 1px solid var(--line);
   border-radius: 4px;
-  background: #fff;
+  background: var(--field);
   font-family: var(--font-doc);
   cursor: pointer;
   overflow: hidden;
@@ -205,15 +239,15 @@ body {
 }
 .rm-gallery-item.style-h1 {
   font-size: 15px;
-  color: var(--accent);
+  color: var(--heading);
 }
 .rm-gallery-item.style-h2 {
   font-size: 14px;
-  color: var(--accent);
+  color: var(--heading);
 }
 .rm-gallery-item.style-h3 {
   font-size: 13px;
-  color: #1f3864;
+  color: var(--heading-dark);
 }
 .rm-style-select {
   font: inherit;
@@ -221,7 +255,7 @@ body {
   padding: 3px 4px;
   border: 1px solid var(--line);
   border-radius: 4px;
-  background: #fff;
+  background: var(--field);
 }
 .rm-note {
   align-self: center;
@@ -241,10 +275,10 @@ body {
   position: fixed;
   z-index: 20;
   padding: 8px;
-  background: #fff;
+  background: var(--field);
   border: 1px solid var(--line);
   border-radius: 6px;
-  box-shadow: 0 6px 20px rgb(0 0 0 / 0.15);
+  box-shadow: 0 6px 20px var(--shadow);
 }
 .rm-table-picker-label {
   font-size: 12px;
@@ -259,7 +293,7 @@ body {
 .rm-table-cell {
   width: 18px;
   height: 18px;
-  border: 1px solid #c4c9d0;
+  border: 1px solid var(--line-strong);
   cursor: pointer;
 }
 .rm-table-cell.on {
@@ -273,8 +307,8 @@ body {
   align-items: center;
   gap: 10px;
   padding: 8px 14px;
-  background: #fff4ce;
-  border-bottom: 1px solid #e8d48b;
+  background: var(--banner-bg);
+  border-bottom: 1px solid var(--banner-line);
   font-size: 13px;
 }
 .rm-banner[hidden] {
@@ -346,7 +380,7 @@ body.no-sidebar .rm-sidebar {
   padding: 4px 6px;
   border: 1px solid var(--line);
   border-radius: 4px;
-  background: #fff;
+  background: var(--field);
   font: inherit;
   font-size: 12px;
   cursor: pointer;
@@ -529,7 +563,7 @@ body.full-width .rm-page {
 .rm-doc h4,
 .rm-doc h5,
 .rm-doc h6 {
-  color: var(--accent);
+  color: var(--heading);
   font-weight: 600;
   line-height: 1.25;
   margin: 1.2em 0 0.4em;
@@ -546,32 +580,32 @@ body.full-width .rm-page {
 }
 .rm-doc h3 {
   font-size: 1.25em;
-  color: #1f3864;
+  color: var(--heading-dark);
 }
 .rm-doc h4,
 .rm-doc h5,
 .rm-doc h6 {
   font-size: 1.05em;
-  color: #1f3864;
+  color: var(--heading-dark);
 }
 .rm-doc p {
   margin: 0 0 0.7em;
 }
 .rm-doc a {
-  color: #0b5cad;
+  color: var(--link);
   text-decoration: underline;
 }
 .rm-doc code {
   font-family: var(--font-mono);
   font-size: 0.88em;
-  background: #f0f2f4;
+  background: var(--code-bg);
   padding: 0.1em 0.3em;
   border-radius: 3px;
 }
 .rm-doc pre {
   font-family: var(--font-mono);
   font-size: 14px;
-  background: #f6f8fa;
+  background: var(--pre-bg);
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: 12px 14px;
@@ -585,12 +619,12 @@ body.full-width .rm-page {
 .rm-doc blockquote {
   margin: 0 0 0.7em;
   padding: 0.1em 1em;
-  border-left: 4px solid #b4c5e6;
-  color: #444c56;
+  border-left: 4px solid var(--quote-bar);
+  color: var(--quote-ink);
 }
 .rm-doc hr {
   border: 0;
-  border-top: 1px solid #b9bfc7;
+  border-top: 1px solid var(--rule);
   margin: 1.5em 0;
 }
 .rm-doc img {
@@ -619,16 +653,16 @@ body.full-width .rm-page {
   top: 0.3em;
   width: 0.95em;
   height: 0.95em;
-  border: 1.5px solid #8a929c;
+  border: 1.5px solid var(--checkbox-line);
   border-radius: 3px;
-  background: #fff;
+  background: var(--field);
   cursor: pointer;
 }
 .rm-doc li[data-item-type='task'][data-checked='true']::before {
-  background: var(--accent)
+  background: var(--primary-bg)
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.2'/%3E%3C/svg%3E")
     center / 90% no-repeat;
-  border-color: var(--accent);
+  border-color: var(--primary-bg);
 }
 .rm-doc li[data-item-type='task'][data-checked='true'] > p {
   color: var(--muted);
@@ -642,14 +676,14 @@ body.full-width .rm-page {
 }
 .rm-doc th,
 .rm-doc td {
-  border: 1px solid #b9bfc7;
+  border: 1px solid var(--rule);
   padding: 6px 10px;
   vertical-align: top;
   min-width: 60px;
   position: relative;
 }
 .rm-doc th {
-  background: #eef2f8;
+  background: var(--th-bg);
   font-weight: 600;
 }
 .rm-doc td p,
@@ -660,7 +694,7 @@ body.full-width .rm-page {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgb(47 90 168 / 0.15);
+  background: var(--cell-selected);
   pointer-events: none;
 }
 .rm-doc .ProseMirror-gapcursor {
@@ -685,7 +719,7 @@ body.full-width .rm-page {
   border-radius: 8px;
   padding: 18px 20px;
   min-width: 360px;
-  box-shadow: 0 12px 40px rgb(0 0 0 / 0.2);
+  box-shadow: 0 12px 40px var(--shadow-strong);
   font-size: 14px;
 }
 .rm-dialog-wide {
@@ -725,7 +759,7 @@ body.full-width .rm-page {
   padding: 5px 12px;
   border: 1px solid var(--line);
   border-radius: 4px;
-  background: #fff;
+  background: var(--field);
   font: inherit;
   font-size: 13px;
   cursor: pointer;
@@ -734,21 +768,21 @@ body.full-width .rm-page {
   border-color: var(--accent);
 }
 .rm-btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: var(--primary-bg);
+  border-color: var(--primary-bg);
+  color: var(--primary-ink);
 }
 .rm-btn-danger {
   background: var(--danger);
   border-color: var(--danger);
-  color: #fff;
+  color: var(--on-accent);
 }
 .rm-pre {
   max-height: 60vh;
   overflow: auto;
   margin: 0;
   padding: 10px;
-  background: #f6f8fa;
+  background: var(--pre-bg);
   border: 1px solid var(--line);
   border-radius: 6px;
   font-family: var(--font-mono);
@@ -772,8 +806,8 @@ body.full-width .rm-page {
   max-width: 520px;
   padding: 10px 16px;
   border-radius: 6px;
-  background: #24292f;
-  color: #fff;
+  background: var(--toast-bg);
+  color: var(--toast-ink);
   font-size: 13px;
   opacity: 0;
   pointer-events: none;
